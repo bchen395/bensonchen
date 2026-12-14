@@ -1,17 +1,6 @@
 import './style.css'
 
-// Easter egg: the star starts MS Paint red; the little caret repaints it, and it remembers.
+// The star gets a new color on every visit: any hue, always bright enough to read as paint.
 const star = document.querySelector('.shape-star')
-const picker = document.getElementById('star-color')
-const KEY = 'star-color'
-
-const saved = localStorage.getItem(KEY)
-if (saved) {
-  star.style.color = saved
-  picker.value = saved
-}
-
-picker.addEventListener('input', () => {
-  star.style.color = picker.value
-  localStorage.setItem(KEY, picker.value)
-})
+const hue = Math.floor(Math.random() * 360)
+star.style.color = `hsl(${hue} 85% 52%)`

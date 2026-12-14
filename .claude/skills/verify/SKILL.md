@@ -19,7 +19,7 @@ No test runner. Drive with Playwright (`require('playwright')`, `chromium.launch
 Flows worth driving:
 
 - Top nav (about · work · cv) and the signature link work on every page.
-- Front page: click the heart → /love.html, the star → /bookmarks.html. The caret by the star opens a color input that repaints the star and persists in localStorage.
+- Front page: click the heart → /love.html, the star → /bookmarks.html. The star is a random color on each load.
 - Work page: the Catch Up Column process strip scrolls sideways without making the page itself scroll sideways.
 
 ## Gotchas

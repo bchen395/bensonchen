@@ -183,8 +183,8 @@ main p + p {
 }
 
 .shape-star svg {
-  width: 112px;
-  height: 112px;
+  width: 240px;
+  height: 240px;
 }
 
 .shape-heart {
@@ -192,46 +192,8 @@ main p + p {
 }
 
 .shape-heart svg {
-  width: 200px;
-  height: 200px;
-}
-
-.star-door {
-  position: relative;
-}
-
-/* a tiny caret next to the star's label; the real color input sits invisibly on top */
-.star-color {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 16px;
-  height: 16px;
-  display: grid;
-  place-items: center;
-  font-size: 10px;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.star-color:hover {
-  color: var(--ink);
-}
-
-.star-color input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-  border: 0;
-  padding: 0;
-}
-
-.star-color:focus-within {
-  outline: 1px solid var(--ink);
-  outline-offset: 2px;
+  width: 300px;
+  height: 300px;
 }
 
 /* ---------- work ---------- */
@@ -441,9 +403,7 @@ main p + p {
   margin-top: 24px;
 }
 
-.bookmarks-intro {
-  margin-bottom: 32px;
-}
+
 
 
 
@@ -518,4 +478,16 @@ main .cv-entry p + p {
 
 #videos .block-face {
   aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 600px) {
+  .shape-star svg {
+    width: 128px;
+    height: 128px;
+  }
+
+  .shape-heart svg {
+    width: 160px;
+    height: 160px;
+  }
 }
