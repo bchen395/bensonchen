@@ -505,3 +505,9 @@ main .cv-entry p + p {
 .facts .caption {
   margin-left: 8px;
 }
+
+main .bio-links {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+}
