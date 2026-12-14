@@ -96,10 +96,12 @@ video {
 
 /* ---------- page body ---------- */
 
+/* one left-aligned column, sitting toward the middle with white space either side */
 main {
   flex: 1;
   width: 100%;
   max-width: 640px;
+  margin: 0 auto;
   padding: 96px 0 64px;
 }
 
@@ -125,6 +127,9 @@ main p + p {
 }
 
 .foot {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
@@ -146,86 +151,87 @@ main p + p {
 
 .doors {
   display: flex;
-  gap: 64px;
+  justify-content: space-between;
+  align-items: flex-end;
   margin-top: 96px;
 }
 
+/* MS Paint shapes: one flat fill, hard aliased edges */
 .shape {
-  position: relative;
-  z-index: 0;
   display: grid;
   justify-items: center;
   gap: 8px;
-  color: var(--ink);
   text-decoration: none;
 }
 
 .shape svg {
-  position: relative;
-  z-index: 1;
-  width: 104px;
-  height: 104px;
   overflow: visible;
+  shape-rendering: crispEdges;
 }
 
-/* pathLength is the dot count, so one dash per unit spaces dots evenly */
 .shape path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 0.001 0.999;
-  opacity: 0.6;
-  transition: opacity 0.2s ease, stroke-width 0.2s ease;
+  fill: currentColor;
 }
 
-.shape:hover path,
-.shape:focus-visible path {
-  opacity: 1;
-  stroke-width: 3.4;
+.shape:hover svg,
+.shape:focus-visible svg {
+  transform: scale(1.04);
 }
 
-.shape .caption {
+.shape-star {
+  color: #ed1c24;
+}
+
+.shape-star svg {
+  width: 112px;
+  height: 112px;
+}
+
+.shape-heart {
+  color: #ed1c24;
+}
+
+.shape-heart svg {
+  width: 200px;
+  height: 200px;
+}
+
+.star-door {
   position: relative;
-  z-index: 1;
 }
 
-.defs {
+/* a tiny caret next to the star's label; the real color input sits invisibly on top */
+.star-color {
   position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  color: var(--muted);
+  cursor: pointer;
 }
 
-/* hover footage behind each shape; touch screens never show or download it */
-.reel {
-  display: none;
+.star-color:hover {
+  color: var(--ink);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .reel {
-    display: block;
-    position: absolute;
-    left: -24px;
-    top: 52px;
-    z-index: 0;
-    width: 360px;
-    max-width: none;
-    aspect-ratio: 16 / 9;
-    transform: translateY(-50%);
-    object-fit: cover;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
+.star-color input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}
 
-  .shape:hover .reel,
-  .shape:focus-visible .reel {
-    opacity: 1;
-  }
-
-  /* a white ring around each dot so the shape reads over footage */
-  .shape svg {
-    filter: url(#dot-ring);
-  }
+.star-color:focus-within {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
 }
 
 /* ---------- work ---------- */
@@ -439,21 +445,7 @@ main p + p {
   margin-bottom: 32px;
 }
 
-/* ---------- home: centered ---------- */
 
-.home main {
-  margin: 0 auto;
-  text-align: center;
-}
-
-.home main p {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.home .doors {
-  justify-content: center;
-}
 
 /* ---------- cv: titles and a short note ---------- */
 
@@ -461,19 +453,15 @@ main p + p {
   grid-column: 1 / -1;
 }
 
-/* ---------- heart: love, three box columns ---------- */
+/* ---------- star: bookmarks, three box columns ---------- */
 
-.love main {
-  max-width: 1040px;
-}
-
-.love-cols {
+.cols {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px 16px;
 }
 
-.love-cols .blocks {
+.cols .blocks {
   grid-template-columns: 1fr;
 }
 
@@ -488,18 +476,46 @@ main p + p {
 }
 
 @media (max-width: 700px) {
-  .love-cols {
+  .cols {
     grid-template-columns: 1fr;
     gap: 64px;
   }
 }
 
+/* ---------- heart: love ---------- */
+
+.love-list {
+  margin-top: 64px;
+}
+
+.love-item + .love-item {
+  margin-top: 96px;
+}
+
+.love-item img,
+.love-item video {
+  width: 100%;
+  height: auto;
+}
+
+.love-item .caption {
+  margin-top: 8px;
+}
+
 /* quotes and writing size to their words; media stays square */
-.love-cols .block-text {
+.cols .block-text {
   aspect-ratio: auto;
   min-height: 120px;
 }
 
 main .cv-entry p + p {
   margin-top: 4px;
+}
+
+.bookmarks .foot {
+  max-width: 1040px;
+}
+
+#videos .block-face {
+  aspect-ratio: 16 / 9;
 }

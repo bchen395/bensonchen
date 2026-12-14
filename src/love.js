@@ -1,5 +1,5 @@
 import './style.css'
-import { quotes, writing, videos } from './love-data.js'
+import { love } from './love-data.js'
 
 const el = (tag, className, text) => {
   const node = document.createElement(tag)
@@ -8,28 +8,16 @@ const el = (tag, className, text) => {
   return node
 }
 
-// one box + a caption underneath, same as the bookmarks blocks
-function block(face, captionText) {
-  const li = el('li', 'block')
-  li.append(face)
-  if (captionText) li.append(el('p', 'caption', captionText))
-  return li
-}
+function render(item) {
+  const box = el('figure', 'love-item')
 
-function textFace(text) {
-  const face = el('div', 'block-face block-text', text)
-  return face
-}
-
-function mediaFace(item) {
-  const face = el('div', 'block-face')
   if (item.kind === 'image') {
     const img = el('img')
     img.src = item.src
     img.alt = item.caption || ''
     img.loading = 'lazy'
-    face.append(img)
-  } else {
+    box.append(img)
+  } else if (item.kind === 'video') {
     const video = el('video')
     video.src = item.src
     video.poster = item.poster || ''
@@ -38,24 +26,15 @@ function mediaFace(item) {
     video.loop = true
     video.playsInline = true
     video.preload = 'none'
-    face.append(video)
+    box.append(video)
+  } else if (item.kind === 'writing') {
+    box.append(el('h2', 'section-title', item.title))
+    for (const para of item.text) box.append(el('p', null, para))
   }
-  return face
+
+  const cap = [item.caption, item.date].filter(Boolean).join(' · ')
+  if (cap) box.append(el('figcaption', 'caption', cap))
+  return box
 }
 
-document.getElementById('quotes').append(
-  ...quotes.map((q) => block(textFace(`“${q.text}”`), q.author)),
-)
-
-const writingList = document.getElementById('writing')
-if (writing.length === 0) {
-  writingList.append(block(textFace('Coming soon.')))
-} else {
-  for (const piece of writing) {
-    const face = textFace('')
-    face.append(el('p', null, piece.title))
-    writingList.append(block(face, piece.date))
-  }
-}
-
-document.getElementById('videos').append(...videos.map((v) => block(mediaFace(v), v.caption)))
+document.getElementById('love').append(...love.map(render))

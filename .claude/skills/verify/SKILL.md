@@ -19,8 +19,7 @@ No test runner. Drive with Playwright (`require('playwright')`, `chromium.launch
 Flows worth driving:
 
 - Top nav (about · work · cv) and the signature link work on every page.
-- Front page: click the heart → /love.html, the star → /bookmarks.html.
-- After load, both `/video/*.mp4` reels are fetched in the background. Hover a shape → its `video[data-reel]` fades in and plays; leave → it pauses ~300ms later. A touch context (`hasTouch`, `isMobile`) must make zero `.mp4` requests on the front page.
+- Front page: click the heart → /love.html, the star → /bookmarks.html. The caret by the star opens a color input that repaints the star and persists in localStorage.
 - Work page: the Catch Up Column process strip scrolls sideways without making the page itself scroll sideways.
 
 ## Gotchas

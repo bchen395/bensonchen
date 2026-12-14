@@ -1,7 +1,5 @@
 import './style.css'
-import { bookmarks } from './bookmarks-data.js'
-
-const list = document.getElementById('blocks')
+import { quotes, writing, videos } from './bookmarks-data.js'
 
 const el = (tag, className, text) => {
   const node = document.createElement(tag)
@@ -10,47 +8,54 @@ const el = (tag, className, text) => {
   return node
 }
 
-// hqdefault always exists for a public video
-const thumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
-
-function face(item) {
-  const box = el('div', 'block-face')
-  if (item.kind === 'image' || item.kind === 'video') {
-    const img = el('img')
-    img.src = item.kind === 'image' ? item.src : thumb(item.embedId)
-    img.alt = item.title || ''
-    img.loading = 'lazy'
-    box.append(img)
-  } else {
-    box.classList.add('block-text')
-    box.textContent = item.kind === 'quote' ? `“${item.text}”` : item.title
-  }
-  return box
-}
-
-function href(item) {
-  if (item.kind === 'link') return item.url
-  if (item.kind === 'video') return `https://www.youtube.com/watch?v=${item.embedId}`
-  if (item.kind === 'image') return item.src
-  return null
-}
-
-function captionText(item) {
-  if (item.kind === 'quote') return item.author
-  if (item.kind === 'link') return item.note || new URL(item.url).hostname.replace(/^www\./, '')
-  return item.title
-}
-
-for (const item of bookmarks) {
+// one box with a caption under it; boxes that point somewhere open in a new tab
+function block(face, caption, href) {
   const li = el('li', 'block')
-  const target = href(item)
-  const wrap = target ? el('a') : el('div')
-  if (target) {
-    wrap.href = target
+  const wrap = href ? el('a') : el('div')
+  if (href) {
+    wrap.href = href
     wrap.target = '_blank'
     wrap.rel = 'noopener noreferrer'
   }
-  wrap.append(face(item), el('p', 'caption', captionText(item)))
+  wrap.append(face)
+  if (caption) wrap.append(el('p', 'caption', caption))
   li.append(wrap)
-  list.append(li)
+  return li
 }
+
+const textFace = (text) => el('div', 'block-face block-text', text)
+
+function imageFace(src, alt) {
+  const face = el('div', 'block-face')
+  const img = el('img')
+  img.src = src
+  img.alt = alt || ''
+  img.loading = 'lazy'
+  face.append(img)
+  return face
+}
+
+const host = (url) => new URL(url).hostname.replace(/^www\./, '')
+
+document.getElementById('quotes').append(
+  ...quotes.map((q) => block(textFace(`“${q.text}”`), q.author)),
+)
+
+document.getElementById('writing').append(
+  ...writing.map((w) =>
+    w.url
+      ? block(textFace(w.title), w.note || host(w.url), w.url)
+      : block(imageFace(w.src, w.title), w.note ? `${w.title}. ${w.note}` : w.title, w.src),
+  ),
+)
+
+// hqdefault always exists for a public video
+document.getElementById('videos').append(
+  ...videos.map((v) =>
+    block(
+      imageFace(`https://i.ytimg.com/vi/${v.embedId}/hqdefault.jpg`, v.title),
+      v.title,
+      `https://www.youtube.com/watch?v=${v.embedId}`,
+    ),
+  ),
+)
