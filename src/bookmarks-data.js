@@ -1,5 +1,5 @@
 // The star: articles and internet things I've saved, newest at the top.
-// kind: image | link | video | quote
+// kind: image | link | video
 
 export const bookmarks = [
   {
@@ -72,45 +72,4 @@ export const bookmarks = [
   { kind: 'video', embedId: 'PAgXoDeuImU', title: 'James Ivy — Yearbook (feat. Instupendo & Harry Teardrop)' },
   { kind: 'video', embedId: '38p1NeV0BAs', title: 'The Voice — Terry McDermott, Melanie, Nicholas, Cody, “Rhythm of Love”' },
   { kind: 'video', embedId: 'dRNren7ziBY', title: 'Elizabeth and Aidan Carberry’s first dance' },
-
-  {
-    kind: 'quote',
-    text: 'When you realize there is nothing lacking, the whole world belongs to you.',
-    author: 'Lao Tzu (Anya Taylor-Joy)',
-  },
-  {
-    kind: 'quote',
-    text: 'The choice is not what brings happiness, it’s the way we experience the choice.',
-    author: 'Dr. K',
-  },
-  {
-    kind: 'quote',
-    text: 'Mark, we’re gonna wear our souls, Mark. Mark, we’re gonna wear our souls like a skin.',
-    author: 'Fraser Wilson, We Are Who We Are',
-  },
-  {
-    kind: 'quote',
-    text: 'Embrace it with both arms, hug it, love it, and above all become passionate about it. Lukewarm is no good.',
-    author: 'Roald Dahl',
-  },
-  {
-    kind: 'quote',
-    text: 'Yeaa hes Not shredded as fuck with a demure waist and smile that could light up the whole room bro',
-    author: 'alex @midsmoker34',
-  },
-  {
-    kind: 'quote',
-    text: 'to have none. not to be tied. to be free & kindly with myself. sometimes to read, sometimes not to read. to go out, yes—but stay at home in spite of being asked. as for clothes, i think to buy good ones',
-    author: 'Virginia Woolf’s 1931 New Year’s resolutions',
-  },
-  {
-    kind: 'quote',
-    text: 'How we spend our days is, of course, how we spend our lives.',
-    author: 'Annie Dillard',
-  },
-  {
-    kind: 'quote',
-    text: 'Lean buyin the gucci store its like breathing air its nothing it means nothing',
-    author: 'Bladee',
-  },
 ]

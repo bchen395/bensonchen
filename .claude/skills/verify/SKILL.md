@@ -2,8 +2,8 @@
 
 Static Vite site (vanilla JS). The surface is browser pixels + pointer interaction.
 
-Pages: index (bio + heart/star doors), work, cv, bookmarks (star), love (heart, "Personal").
-Content lives in data files: src/bookmarks-data.js, src/personal-data.js, src/work-data.js.
+Pages: index (bio + heart/star doors), work, cv, bookmarks (star), love (heart: quotes, writing, videos).
+Content lives in data files: src/bookmarks-data.js, src/love-data.js, src/work-data.js.
 
 ## Build & launch
 

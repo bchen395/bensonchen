@@ -389,22 +389,6 @@ main p + p {
   margin-top: 8px;
 }
 
-/* ---------- heart: personal ---------- */
-
-.personal-item + .personal-item {
-  margin-top: 96px;
-}
-
-.personal-item img,
-.personal-item video {
-  width: 100%;
-  height: auto;
-}
-
-.personal-item .caption {
-  margin-top: 8px;
-}
-
 @media (max-width: 600px) {
   body {
     padding: 16px;
@@ -455,6 +439,67 @@ main p + p {
   margin-bottom: 32px;
 }
 
-.personal {
-  margin-top: 64px;
+/* ---------- home: centered ---------- */
+
+.home main {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.home main p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home .doors {
+  justify-content: center;
+}
+
+/* ---------- cv: titles and a short note ---------- */
+
+.cv-role {
+  grid-column: 1 / -1;
+}
+
+/* ---------- heart: love, three box columns ---------- */
+
+.love main {
+  max-width: 1040px;
+}
+
+.love-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 16px;
+}
+
+.love-cols .blocks {
+  grid-template-columns: 1fr;
+}
+
+.col-title {
+  margin-bottom: 16px;
+}
+
+.block-face video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 700px) {
+  .love-cols {
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+}
+
+/* quotes and writing size to their words; media stays square */
+.love-cols .block-text {
+  aspect-ratio: auto;
+  min-height: 120px;
+}
+
+main .cv-entry p + p {
+  margin-top: 4px;
 }
