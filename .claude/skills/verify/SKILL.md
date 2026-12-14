@@ -1,11 +1,9 @@
----
-name: verify
-description: Build, run, and drive this site to verify changes end-to-end in a real browser.
----
-
 # Verifying this site
 
 Static Vite site (vanilla JS). The surface is browser pixels + pointer interaction.
+
+Pages: index (bio + heart/star doors), work, cv, bookmarks (star), love (heart: quotes, writing, videos).
+Content lives in data files: src/bookmarks-data.js, src/love-data.js, src/work-data.js.
 
 ## Build & launch
 
@@ -16,19 +14,14 @@ npm run build        # production build to dist/
 
 ## Drive it
 
-No test runner. Drive with Playwright against installed Chrome (no browser download needed):
+No test runner. Drive with Playwright (`require('playwright')`, `chromium.launch()`).
 
-```bash
-# in a scratch dir: npm i playwright
-# launch with: chromium.launch({ channel: 'chrome' })
-```
+Flows worth driving:
 
-Flows worth driving on the front page:
-
-- Click a shape → navigates to its page.
-- Hover a shape → `.label` fades to opacity 1; first Tab focuses the heart link.
-- After load, all three `/video/*.mp4` are fetched in the background. Hover a shape → its `video[data-reel]` fades in and plays; leave → it pauses ~300ms later and resumes from there on the next hover. A touch context (`hasTouch`, `isMobile`) must make zero `/video/` requests.
+- Top nav (about · work · cv) and the signature link work on every page.
+- Front page: click the heart → /love.html, the star → /bookmarks.html. The star is a random color on each load.
+- Work page: the Catch Up Column process strip scrolls sideways without making the page itself scroll sideways.
 
 ## Gotchas
 
-- Shapes are vw/vh positioned, so screenshots at different viewport sizes shift them. Use a fixed viewport (1400x900) for comparisons.
+- YouTube thumbnails (i.ytimg.com) may be blocked in sandboxed environments; that's not a site bug.

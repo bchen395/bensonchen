@@ -3,35 +3,86 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>work · Benson Chen</title>
+    <meta name="description" content="Benson Chen, software engineer in New York." />
+    <title>Work · Benson Chen</title>
   </head>
-  <body class="stub">
-    <a class="home-link" href="/"><img src="/name.png" alt="Benson Chen" /></a>
-    <!-- hover bold: thicken only the solid pen line (alpha > ~0.75), never the faint smear -->
-    <svg class="defs" width="0" height="0" aria-hidden="true">
-      <filter id="ink-bold">
-        <feComponentTransfer in="SourceAlpha">
-          <feFuncA type="linear" slope="8" intercept="-6" />
-        </feComponentTransfer>
-        <feGaussianBlur stdDeviation="0.5" />
-        <feComponentTransfer result="grown">
-          <feFuncA type="linear" slope="3" />
-        </feComponentTransfer>
-        <feFlood flood-color="#1c1b19" />
-        <feComposite in2="grown" operator="in" />
-        <feMerge>
-          <feMergeNode in="SourceGraphic" />
-          <feMergeNode />
-        </feMerge>
-      </filter>
-    </svg>
+  <body class="work">
+    <header class="top">
+      <a class="home-link" href="/"><img src="/name.png" alt="Benson Chen" /></a>
+      <ul class="nav">
+        <li><a href="/">about</a></li>
+        <li><a href="/work.html" aria-current="page">work</a></li>
+        <li><a href="/cv.html">cv</a></li>
+      </ul>
+    </header>
     <main>
-      <svg class="stub-mark" viewBox="0 0 100 100" aria-hidden="true" style="color: #e6a817">
-        <path d="M50 6 L61 38 L96 38 L68 59 L78 93 L50 72 L22 93 L32 59 L4 38 L39 38 Z" />
-      </svg>
-      <h1>work</h1>
-      <p>coming soon</p>
+      <h1 class="page-title">Work</h1>
+
+      <section class="project" id="no-days-off">
+        <h2 class="section-title">NO DAYS OFF</h2>
+        <p class="project-meta caption">Software Developer · March 2026 to now · Python, React, TypeScript, Google Cloud</p>
+        <p>
+          I’m the only engineer at a 15-person beverage brand.
+        </p>
+        <h3 class="sub">Ask the business in plain English</h3>
+        <p>
+          An MCP server on Google Cloud Run lets executives at an affiliated eight-location fitness
+          brand query their metrics from Claude. Live queries took about five minutes and blew past
+          Claude’s tool-call limit, so I moved the heavy work into nightly precomputed snapshots. The
+          same questions now come back in about a second.
+        </p>
+
+        <svg class="diagram" viewBox="0 0 640 150" role="img" aria-label="Diagram: an executive asks Claude, Claude calls the MCP server on Cloud Run, which reads nightly snapshots built from the business data.">
+          <rect x="0.5" y="40.5" width="120" height="48" />
+          <text x="16" y="69">Executive</text>
+          <line x1="121" y1="64.5" x2="170" y2="64.5" />
+          <rect x="170.5" y="40.5" width="110" height="48" />
+          <text x="186" y="69">Claude</text>
+          <line x1="281" y1="64.5" x2="330" y2="64.5" />
+          <rect x="330.5" y="40.5" width="140" height="48" />
+          <text x="346" y="62">MCP server</text>
+          <text x="346" y="78" class="muted">Cloud Run</text>
+          <line x1="471" y1="64.5" x2="519" y2="64.5" />
+          <rect x="519.5" y="40.5" width="120" height="48" />
+          <text x="535" y="62">Snapshots</text>
+          <text x="535" y="78" class="muted">built nightly</text>
+          <text x="346" y="120" class="muted">~5 min per query → ~1 sec</text>
+        </svg>
+
+        <h3 class="sub">Agents write, the system checks</h3>
+        <p>
+          Most of the code is written by Claude Code and Devin. I designed how their work gets
+          checked: automated code review, CI gates, permissions that widen by task type, and required
+          human approval for anything touching money, security or deploys.
+        </p>
+        <ul class="facts">
+          <li>230+ pull requests merged in three months</li>
+          <li>A field-sales app serving 89,000+ accounts across 22 distributors</li>
+          <li>Weekly executive report in Slack. The numbers are computed in code, and the model only writes the summary.</li>
+        </ul>
+      </section>
+
+      <section class="project" id="catch-up-column">
+        <h2 class="section-title">Catch Up Column</h2>
+        <p class="project-meta caption">Personal project · April 2026 to now · React Native, Expo, TypeScript, Supabase, Resend</p>
+        <p>
+          A mobile app where friends and families co-write a private weekly newsletter. Everyone adds
+          their piece during the week, and the issue compiles and emails itself on schedule.
+        </p>
+        <p>
+          Under the hood it’s a six-table Postgres schema with
+          row-level security on every table, moderator and contributor roles, and member-scoped image
+          storage.
+        </p>
+        <p class="caption process-note">Process, from first concepts to the current build. Scroll sideways.</p>
+        <div class="process" id="process"></div>
+      </section>
     </main>
-    <script type="module" src="/src/page.js"></script>
+    <footer class="foot caption">
+      <a href="mailto:bchen395@gmail.com">email</a>
+      <a href="https://www.linkedin.com/in/bchen395">linkedin</a>
+      <a href="https://github.com/bchen395">github</a>
+    </footer>
+    <script type="module" src="/src/work.js"></script>
   </body>
 </html>

@@ -1,34 +1,5 @@
 import './style.css'
-import { pieces } from './love-data.js'
-
-const stage = document.getElementById('piece')
-const button = document.getElementById('another')
-
-// ---------- deal from a shuffled deck so nothing repeats until all 31 are seen ----------
-
-let deck = []
-
-function shuffled(array) {
-  const out = [...array]
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[out[i], out[j]] = [out[j], out[i]]
-  }
-  return out
-}
-
-function nextPiece(previous) {
-  if (deck.length === 0) {
-    deck = shuffled(pieces)
-    // a reshuffle shouldn't hand back the card still on screen
-    if (previous && deck[0] === previous && deck.length > 1) {
-      ;[deck[0], deck[1]] = [deck[1], deck[0]]
-    }
-  }
-  return deck.shift()
-}
-
-// ---------- rendering ----------
+import { love } from './love-data.js'
 
 const el = (tag, className, text) => {
   const node = document.createElement(tag)
@@ -37,80 +8,76 @@ const el = (tag, className, text) => {
   return node
 }
 
-function caption(title, note) {
-  const box = el('div', 'piece-caption')
-  if (title) box.append(el('h2', 'piece-title', title))
-  if (note) box.append(el('p', 'piece-note', note))
+function render(item) {
+  const box = el('figure', 'love-item')
+
+  if (item.kind === 'image') {
+    const img = el('img')
+    img.src = item.src
+    img.alt = item.caption || ''
+    img.loading = 'lazy'
+    box.append(img)
+  } else if (item.kind === 'video') {
+    // Silent looping clips. Nothing downloads until a clip is near the screen,
+    // and each one only plays while it's actually visible.
+    const video = el('video')
+    video.dataset.src = item.src
+    video.poster = item.poster || ''
+    video.muted = true
+    video.loop = true
+    video.playsInline = true
+    video.preload = 'none'
+    video.setAttribute('aria-label', item.caption || 'Video')
+    box.append(video)
+  } else if (item.kind === 'writing') {
+    box.append(el('h2', 'section-title', item.title))
+    for (const para of item.text) box.append(el('p', null, para))
+  }
+
+  const cap = [item.caption, item.date].filter(Boolean).join(' · ')
+  if (cap) box.append(el('figcaption', 'caption', cap))
   return box
 }
 
-// hqdefault always exists for a public video; CSS crops its letterbox bars to 16:9
-const thumbnailUrl = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+document.getElementById('love').append(...love.map(render))
 
-function renderImage(piece) {
-  const frame = el('div', 'piece-media')
-  const img = el('img')
-  img.src = piece.src
-  img.alt = piece.title
-  frame.append(img)
-  return [frame, caption(piece.title, piece.note)]
+// ---------- autoplay only what's on screen ----------
+
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+const clips = [...document.querySelectorAll('video[data-src]')]
+
+if (reduceMotion) {
+  // keep the still poster frames; a tap plays one with controls
+  for (const v of clips) {
+    v.controls = true
+    v.src = v.dataset.src
+  }
+} else {
+  // start fetching a little before a clip scrolls in
+  const loader = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue
+        e.target.src = e.target.dataset.src
+        loader.unobserve(e.target)
+      }
+    },
+    { rootMargin: '400px 0px' },
+  )
+
+  // play while at least a third is visible, pause otherwise
+  const player = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) e.target.play().catch(() => {})
+        else e.target.pause()
+      }
+    },
+    { threshold: 0.33 },
+  )
+
+  for (const v of clips) {
+    loader.observe(v)
+    player.observe(v)
+  }
 }
-
-function renderLink(piece) {
-  const frame = el('div', 'piece-media piece-media-text')
-  const link = el('a', 'piece-link', piece.title)
-  link.href = piece.url
-  link.target = '_blank'
-  link.rel = 'noopener noreferrer'
-  frame.append(link)
-  return [frame, caption(null, piece.note)]
-}
-
-function renderQuote(piece) {
-  const frame = el('div', 'piece-media piece-media-text')
-  frame.append(el('blockquote', 'piece-quote', `“${piece.text}”`))
-  return [frame, caption(`— ${piece.author}`)]
-}
-
-function renderVideo(piece) {
-  const frame = el('button', 'piece-media piece-video')
-  frame.type = 'button'
-  frame.setAttribute('aria-label', `Play ${piece.title}`)
-
-  const img = el('img')
-  img.src = thumbnailUrl(piece.embedId)
-  img.alt = ''
-  frame.append(img, el('span', 'piece-play'))
-
-  frame.addEventListener('click', () => {
-    const player = el('div', 'piece-media')
-    const iframe = document.createElement('iframe')
-    iframe.src = `https://www.youtube.com/embed/${piece.embedId}?autoplay=1`
-    iframe.title = piece.title
-    iframe.allow =
-      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
-    iframe.allowFullscreen = true
-    player.append(iframe)
-    frame.replaceWith(player)
-  })
-
-  return [frame, caption(piece.title)]
-}
-
-const renderers = {
-  image: renderImage,
-  link: renderLink,
-  quote: renderQuote,
-  video: renderVideo,
-}
-
-let showing = null
-
-function show() {
-  showing = nextPiece(showing)
-  stage.dataset.kind = showing.kind
-  stage.replaceChildren(...renderers[showing.kind](showing))
-}
-
-button.addEventListener('click', show)
-show()
