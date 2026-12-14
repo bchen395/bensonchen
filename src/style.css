@@ -491,3 +491,17 @@ main .cv-entry p + p {
     height: 160px;
   }
 }
+
+/* the period after "Benson" is a quiet link to a poem */
+.egg {
+  text-decoration: none;
+}
+
+.influences {
+  margin-top: 96px;
+  max-width: 640px;
+}
+
+.facts .caption {
+  margin-left: 8px;
+}
