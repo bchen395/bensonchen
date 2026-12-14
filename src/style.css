@@ -1,13 +1,11 @@
-/* z-index scale: 1 shapes/name · 4 grain overlay */
+/* One family (Arial), black on white, weight 400. Hierarchy from size and space. */
 
 :root {
   --paper: #ffffff;
-  --ink-black: #1c1b19;
-  --ink-red: #d1342f;
-  --ink-yellow: #e6a817;
-  --pencil: #8a8272;
-  /* round dots matching the shapes: 2.6px wide, 7.6px pitch, 55% opacity */
-  --dotted-underline: radial-gradient(circle at 1.3px 1.3px, color-mix(in srgb, var(--pencil) 55%, transparent) 1.3px, transparent 1.4px);
+  --ink: #000000;
+  --muted: #666666;
+  --wash: #f2f2f2;
+  --sans: Arial, 'Helvetica Neue', Helvetica, sans-serif;
 }
 
 * {
@@ -16,145 +14,188 @@
   box-sizing: border-box;
 }
 
-html,
-body {
-  min-height: 100dvh;
-}
-
-body {
+html {
   background: var(--paper);
-  color: var(--ink-black);
-  font-family: 'Caveat', cursive;
-  overflow: hidden;
+  color: var(--ink);
+  font: 400 15px/21px var(--sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* faint paper grain */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+body {
+  padding: 32px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* ---------- front page ---------- */
+h1,
+h2,
+h3 {
+  font-weight: 400;
+}
 
-/* real handwritten signature; the smear is baked into the image */
-.name {
-  position: fixed;
-  top: 8vh;
-  left: 7vw;
-  z-index: 1;
-  width: min(46vw, 620px);
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.caption {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+}
+
+.caps {
+  font-size: 11px;
+  line-height: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- top bar: signature home link + plain text links ---------- */
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.home-link img {
+  width: 128px;
   height: auto;
-  pointer-events: none;
+}
+
+.nav {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+}
+
+.nav a {
+  text-decoration: none;
+}
+
+.nav a:hover,
+.nav a[aria-current='page'] {
+  text-decoration: underline;
+}
+
+/* ---------- page body ---------- */
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 640px;
+  padding: 96px 0 64px;
+}
+
+.page-title {
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-size: 20px;
+  line-height: 24px;
+  margin: 64px 0 16px;
+}
+
+main p {
+  max-width: 60ch;
+}
+
+main p + p {
+  margin-top: 1em;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 32px;
+}
+
+/* ---------- home ---------- */
+
+.bio-hello {
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.bio-where {
+  margin-bottom: 32px;
+}
+
+.doors {
+  display: flex;
+  gap: 64px;
+  margin-top: 96px;
 }
 
 .shape {
-  position: fixed;
-  z-index: 1;
-  display: block;
-  color: var(--ink-black);
+  position: relative;
+  z-index: 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--ink);
   text-decoration: none;
 }
 
 .shape svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+  position: relative;
+  z-index: 1;
+  width: 104px;
+  height: 104px;
   overflow: visible;
 }
 
-.shape path,
-.shape ellipse,
-.stub-mark path,
-.stub-mark ellipse {
+/* pathLength is the dot count, so one dash per unit spaces dots evenly */
+.shape path {
   fill: none;
   stroke: currentColor;
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 0.1 7.5;
-  opacity: 0.55;
-}
-
-/* pathLength is the dot count, so one dash per unit spaces dots evenly and closes cleanly;
-   the note stem sets its own dasharray to land a dot on its corner */
-.shape path,
-.shape ellipse {
   stroke-dasharray: 0.001 0.999;
-}
-
-.shape-heart {
-  top: 30vh;
-  right: 16vw;
-  width: min(11vw, 170px);
-  height: min(11vw, 170px);
-  color: var(--ink-red);
-}
-
-.shape-star {
-  top: 44vh;
-  left: 16vw;
-  width: min(12vw, 185px);
-  height: min(12vw, 185px);
-  color: var(--ink-yellow);
-}
-
-.shape-note {
-  bottom: 14vh;
-  right: 24vw;
-  width: min(7vw, 105px);
-  height: min(10vw, 150px);
-  color: var(--ink-black);
-}
-
-.label {
-  position: absolute;
-  left: 50%;
-  top: calc(100% + 0.4rem);
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 1rem;
-  letter-spacing: 0.02em;
-  color: var(--pencil);
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
-.shape:hover .label,
-.shape:focus-visible .label {
-  opacity: 1;
-}
-
-.shape:focus-visible {
-  outline: 2px dashed var(--pencil);
-  outline-offset: 10px;
-  border-radius: 4px;
-}
-
-.shape path,
-.shape ellipse {
+  opacity: 0.6;
   transition: opacity 0.2s ease, stroke-width 0.2s ease;
 }
 
 .shape:hover path,
-.shape:hover ellipse,
-.shape:focus-visible path,
-.shape:focus-visible ellipse {
+.shape:focus-visible path {
   opacity: 1;
   stroke-width: 3.4;
+}
+
+.shape .caption {
+  position: relative;
+  z-index: 1;
 }
 
 .defs {
   position: absolute;
 }
 
-/* hover footage: a landscape frame centered on the shape.
-   Touch screens have no hover, so they never show (or download) it. */
+/* hover footage behind each shape; touch screens never show or download it */
 .reel {
   display: none;
 }
@@ -163,12 +204,13 @@ body::after {
   .reel {
     display: block;
     position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: -1;
-    width: min(36vw, 560px);
+    left: -24px;
+    top: 52px;
+    z-index: 0;
+    width: 360px;
+    max-width: none;
     aspect-ratio: 16 / 9;
-    transform: translate(-50%, -50%);
+    transform: translateY(-50%);
     object-fit: cover;
     pointer-events: none;
     opacity: 0;
@@ -180,249 +222,239 @@ body::after {
     opacity: 1;
   }
 
+  /* a white ring around each dot so the shape reads over footage */
   .shape svg {
     filter: url(#dot-ring);
   }
+}
 
-  .label {
-    color: var(--paper);
-    text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
+/* ---------- work ---------- */
+
+.project + .project {
+  margin-top: 96px;
+}
+
+.project-meta {
+  margin-bottom: 16px;
+}
+
+/* the process strip: concepts first, iterations after, scrolls sideways */
+.process {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin: 32px -32px 0;
+  padding: 0 32px 16px;
+  width: calc(100% + 64px);
+  max-width: none;
+}
+
+.frame {
+  flex: 0 0 auto;
+  width: 200px;
+  scroll-snap-align: start;
+}
+
+.frame-img {
+  width: 200px;
+  aspect-ratio: 9 / 19.5;
+  object-fit: cover;
+  object-position: top;
+  background: var(--wash);
+  border: 1px solid var(--ink);
+}
+
+.frame-empty {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.frame .caps {
+  margin-top: 8px;
+}
+
+.diagram {
+  margin-top: 32px;
+  width: 100%;
+  height: auto;
+}
+
+.diagram rect {
+  fill: none;
+  stroke: var(--ink);
+}
+
+.diagram line,
+.diagram path {
+  fill: none;
+  stroke: var(--ink);
+}
+
+.diagram text {
+  font: 400 13px var(--sans);
+  fill: var(--ink);
+}
+
+.diagram .muted {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.facts {
+  list-style: none;
+  margin-top: 24px;
+  border-top: 1px solid var(--ink);
+}
+
+.facts li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+/* ---------- cv ---------- */
+
+.cv-entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--ink);
+}
+
+.cv-entry .caption {
+  grid-column: 1 / -1;
+}
+
+.cv-entry ul {
+  grid-column: 1 / -1;
+  margin: 8px 0 0 1.1em;
+}
+
+.cv-entry li + li {
+  margin-top: 4px;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 8px 16px;
+}
+
+/* ---------- star: bookmarks (are.na-style blocks) ---------- */
+
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 32px 16px;
+  list-style: none;
+}
+
+.bookmarks main {
+  max-width: 1040px;
+}
+
+.block a {
+  display: block;
+  text-decoration: none;
+}
+
+.block-face {
+  aspect-ratio: 1;
+  border: 1px solid var(--ink);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.block-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.block-text {
+  padding: 16px;
+  font-size: 14px;
+  line-height: 19px;
+  place-items: start;
+}
+
+.block a:hover .block-face {
+  background: var(--wash);
+}
+
+.block .caption {
+  margin-top: 8px;
+}
+
+/* ---------- heart: personal ---------- */
+
+.personal-item + .personal-item {
+  margin-top: 96px;
+}
+
+.personal-item img,
+.personal-item video {
+  width: 100%;
+  height: auto;
+}
+
+.personal-item .caption {
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 16px;
+  }
+
+  main {
+    padding-top: 64px;
+  }
+
+  .home-link img {
+    width: 104px;
+  }
+
+  .process {
+    margin: 32px -16px 0;
+    padding: 0 16px 16px;
+    width: calc(100% + 32px);
+  }
+
+  .skills {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .skills dd {
+    margin-bottom: 8px;
   }
 }
 
-/* ---------- stub subpages ---------- */
-
-.stub {
-  display: grid;
-  place-items: center;
-  min-height: 100dvh;
-  overflow: auto;
+.sub {
+  font-size: 15px;
+  line-height: 21px;
+  margin: 32px 0 8px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
 }
 
-.stub main {
-  display: grid;
-  justify-items: center;
-  gap: 1.2rem;
-  text-align: center;
+.process-note {
+  margin-top: 32px;
 }
 
-.stub-mark {
-  width: 90px;
-  height: 100px;
+.more {
+  margin-top: 24px;
 }
 
-.stub h1 {
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-weight: 700;
-  font-size: 3rem;
-  line-height: 1;
+.bookmarks-intro {
+  margin-bottom: 32px;
 }
 
-.stub p {
-  font-size: 1.6rem;
-  color: var(--pencil);
-}
-
-/* the front-page signature, shrunk to text size; hover thickens the pen line */
-.home-link {
-  position: fixed;
-  top: 4vh;
-  left: 4vw;
-}
-
-.home-link img {
-  display: block;
-  width: 7.5rem;
-  height: auto;
-  transition: filter 0.15s ease;
-}
-
-.home-link:hover img,
-.home-link:focus-visible img {
-  filter: url(#ink-bold);
-}
-
-.home-link:focus-visible {
-  outline: 2px dashed var(--pencil);
-  outline-offset: 6px;
-  border-radius: 4px;
-}
-
-/* ---------- things i love ---------- */
-
-.love {
-  overflow: auto;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-}
-
-.love main {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 2rem;
-  min-height: 100dvh;
-  padding: 14vh 6vw 14vh;
-}
-
-.piece {
-  display: grid;
-  justify-items: center;
-  gap: 1.1rem;
-  width: min(100%, 640px);
-}
-
-/* the content itself */
-
-.piece-media {
-  position: relative;
-  width: 100%;
-  line-height: 0;
-}
-
-.piece-media img,
-.piece-media iframe {
-  display: block;
-  width: 100%;
-  border: none;
-}
-
-/* images keep their own shape; video frames are always 16:9 */
-.piece[data-kind='image'] .piece-media img {
-  height: auto;
-  max-height: 56vh;
-  width: auto;
-  max-width: 100%;
-  margin: 0 auto;
-}
-
-.piece[data-kind='video'] .piece-media,
-.piece[data-kind='video'] .piece-media img,
-.piece[data-kind='video'] .piece-media iframe {
-  aspect-ratio: 16 / 9;
-  height: 100%;
-  object-fit: cover; /* crops hqdefault's letterbox bars */
-}
-
-/* quotes and links have no media of their own — the words are the picture */
-.piece-media-text {
-  line-height: 1.25;
-  text-align: center;
-  padding: 1rem 0;
-}
-
-.piece-quote {
-  font-size: clamp(1.8rem, 4.4vw, 2.9rem);
-  font-weight: 700;
-  text-wrap: balance;
-}
-
-.piece-link {
-  font-size: clamp(1.7rem, 4vw, 2.6rem);
-  font-weight: 700;
-  color: var(--ink-black);
-  text-decoration: none;
-  text-wrap: balance;
-  background-image: var(--dotted-underline);
-  background-repeat: repeat-x;
-  background-position: left bottom;
-  background-size: 7.6px 2.6px;
-  padding-bottom: 5px;
-}
-
-.piece-link:hover {
-  color: var(--ink-red);
-}
-
-/* click-to-play */
-
-.piece-video {
-  display: block;
-  padding: 0;
-  background: none;
-  border: none;
-  cursor: pointer;
-  overflow: hidden;
-}
-
-.piece-play {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: rgba(28, 27, 25, 0.12);
-  transition: background 0.2s ease;
-}
-
-.piece-play::after {
-  content: '';
-  width: 0;
-  height: 0;
-  border-left: 26px solid var(--paper);
-  border-top: 16px solid transparent;
-  border-bottom: 16px solid transparent;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
-}
-
-.piece-video:hover .piece-play {
-  background: rgba(28, 27, 25, 0.28);
-}
-
-/* caption + description */
-
-.piece-caption {
-  display: grid;
-  justify-items: center;
-  gap: 0.25rem;
-  text-align: center;
-}
-
-.piece-title {
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-weight: 700;
-  font-size: 1.05rem;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-.piece-note {
-  font-size: 1.35rem;
-  line-height: 1.3;
-  color: var(--pencil);
-  text-wrap: balance;
-}
-
-/* quote attributions read as handwriting, not a headline */
-.piece[data-kind='quote'] .piece-title {
-  font-weight: 400;
-  font-size: 1.5rem;
-  color: var(--pencil);
-}
-
-.another {
-  position: fixed;
-  bottom: 5vh;
-  left: 50%;
-  transform: translateX(-50%);
-  color: var(--pencil);
-  background: none;
-  border: none;
-  padding: 0;
-  line-height: 0;
-  cursor: pointer;
-}
-
-.another svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1;
-  stroke-linecap: round;
-  transition: stroke-width 0.15s;
-}
-
-.another:hover {
-  color: var(--ink-black);
-}
-
-.another:hover svg {
-  stroke-width: 2.2;
+.personal {
+  margin-top: 64px;
 }

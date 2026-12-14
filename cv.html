@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV · Benson Chen</title>
+  </head>
+  <body class="cv">
+    <header class="top">
+      <a class="home-link" href="/"><img src="/name.png" alt="Benson Chen" /></a>
+      <ul class="nav">
+        <li><a href="/">about</a></li>
+        <li><a href="/work.html">work</a></li>
+        <li><a href="/cv.html" aria-current="page">cv</a></li>
+      </ul>
+    </header>
+    <main>
+      <h1 class="page-title">CV</h1>
+      <p class="caption">New York, NY</p>
+
+      <h2 class="section-title">Experience</h2>
+      <div class="cv-entry">
+        <h3>Software Developer, NO DAYS OFF</h3>
+        <span class="caption">Mar 2026 – now</span>
+        <p class="caption">15-person beverage brand · Remote</p>
+        <ul>
+          <li>Built and deployed a Python MCP server on Google Cloud Run that lets executives at an affiliated 8-location fitness brand query business metrics in Claude in plain English. Cut brand-wide queries from about 5 minutes to about 1 second with nightly precomputed snapshots.</li>
+          <li>Co-built a React/TypeScript and Python field-sales app serving 89,000+ accounts across 22 distributors. Owned the map and route planner, the mobile redesign, Google OAuth, and a Firecrawl scraping pipeline that enriched accounts for LLM scoring.</li>
+          <li>Diagnosed a month-long production bug where saved routes and notes reported success but were wiped by each daily deploy. Made failed saves raise errors and blocked misconfigured releases from going live.</li>
+          <li>Ran an agent-driven development process as the sole engineer: 230+ PRs merged in 3 months, mostly written by Devin and Claude Code, with automated review, CI gates, per-task permissions and required human approval for financial, security and deploy changes.</li>
+          <li>Built the product analytics (event tracking, Cloud Logging, BigQuery, GitHub Actions) behind a weekly Claude-written executive Slack report, where figures are computed in code and the model writes only the summary.</li>
+        </ul>
+      </div>
+      <div class="cv-entry">
+        <h3>Robotic Process Automation Intern, Lear Corporation</h3>
+        <span class="caption">May – Jul 2023</span>
+        <p class="caption">Southfield, MI</p>
+        <ul>
+          <li>Diagnosed and cleared a storage bottleneck on the shared RPA development environment, restoring capacity for the developer team.</li>
+          <li>Built UiPath and Python automations for automotive manufacturing workflows with an international engineering team.</li>
+        </ul>
+      </div>
+      <div class="cv-entry">
+        <h3>Sales Associate, MUJI Fifth Avenue</h3>
+        <span class="caption">Apr 2025 – Jun 2026</span>
+        <p class="caption">New York, NY</p>
+      </div>
+
+      <h2 class="section-title">Projects</h2>
+      <div class="cv-entry">
+        <h3><a href="/work.html#catch-up-column">Catch Up Column</a></h3>
+        <span class="caption">Apr 2026 – now</span>
+        <p class="caption">React Native, Expo, TypeScript, Supabase, Resend</p>
+        <ul>
+          <li>A mobile app where friends and families co-write a private weekly newsletter that compiles and emails itself on schedule.</li>
+          <li>Six-table Postgres schema with row-level security on every table, moderator and contributor roles, auth-gated invites and member-scoped image storage.</li>
+          <li>Accessibility-first design system for older adults: large touch targets, serif newspaper type, single-screen profile setup.</li>
+        </ul>
+      </div>
+
+      <h2 class="section-title">Education</h2>
+      <div class="cv-entry">
+        <h3>BA Computer Science, New York University</h3>
+        <span class="caption">2020 – 2024</span>
+        <p class="caption">Minor in Child &amp; Adolescent Mental Health Studies</p>
+      </div>
+
+      <h2 class="section-title">Skills</h2>
+      <dl class="skills">
+        <dt class="caption">AI &amp; agents</dt><dd>Claude API, Model Context Protocol, prompt design, Claude Code, Devin, Firecrawl</dd>
+        <dt class="caption">Languages</dt><dd>Python, TypeScript, JavaScript, SQL</dd>
+        <dt class="caption">Frameworks</dt><dd>React, React Native, Expo, FastAPI, Node.js, Express, pytest, pandas</dd>
+        <dt class="caption">Cloud &amp; data</dt><dd>Google Cloud Run, BigQuery, Firestore, PostgreSQL (Supabase), Docker, Vercel</dd>
+        <dt class="caption">Reliability</dt><dd>GitHub Actions CI/CD, Cloud Logging, OAuth 2.0, automated deploys and rollback</dd>
+      </dl>
+    </main>
+    <footer class="foot caption">
+      <a href="mailto:bchen395@gmail.com">email</a>
+      <a href="https://www.linkedin.com/in/bchen395">linkedin</a>
+      <a href="https://github.com/bchen395">github</a>
+    </footer>
+    <script type="module" src="/src/page.js"></script>
+  </body>
+</html>

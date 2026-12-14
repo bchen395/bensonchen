@@ -3,39 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>things i love · Benson Chen</title>
+    <title>Personal · Benson Chen</title>
   </head>
   <body class="love">
-    <a class="home-link" href="/"><img src="/name.png" alt="Benson Chen" /></a>
-    <!-- hover bold: thicken only the solid pen line (alpha > ~0.75), never the faint smear -->
-    <svg class="defs" width="0" height="0" aria-hidden="true">
-      <filter id="ink-bold">
-        <feComponentTransfer in="SourceAlpha">
-          <feFuncA type="linear" slope="8" intercept="-6" />
-        </feComponentTransfer>
-        <feGaussianBlur stdDeviation="0.5" />
-        <feComponentTransfer result="grown">
-          <feFuncA type="linear" slope="3" />
-        </feComponentTransfer>
-        <feFlood flood-color="#1c1b19" />
-        <feComposite in2="grown" operator="in" />
-        <feMerge>
-          <feMergeNode in="SourceGraphic" />
-          <feMergeNode />
-        </feMerge>
-      </filter>
-    </svg>
-
+    <header class="top">
+      <a class="home-link" href="/"><img src="/name.png" alt="Benson Chen" /></a>
+      <ul class="nav">
+        <li><a href="/">about</a></li>
+        <li><a href="/work.html">work</a></li>
+        <li><a href="/cv.html">cv</a></li>
+      </ul>
+    </header>
     <main>
-      <article id="piece" class="piece"></article>
-      <button id="another" class="another" type="button" aria-label="something else">
-        <svg viewBox="-12 -12 24 24" width="34" height="34" aria-hidden="true">
-          <path d="M0 0 C1.2 -1.2 2.6 0 1.8 1.6 C0.6 3.6 -2.6 2.8 -3.2 0 C-3.8 -3.4 -0.4 -5.8 3 -5 C7 -4 8 1 6 4.6 C3.6 8.6 -2.4 9 -5.8 5.8 C-9.6 2.2 -8 -9 -3 -9" />
-          <path d="M-5.4 -10.5 L-3 -9 L-5.4 -7.5" transform="rotate(-20 -3 -9)" />
-        </svg>
-      </button>
+      <h1 class="page-title">Personal</h1>
+      <p class="caption">Pictures, videos and writing.</p>
+      <div id="personal" class="personal"></div>
     </main>
-
-    <script type="module" src="/src/love.js"></script>
+    <footer class="foot caption">
+      <a href="mailto:bchen395@gmail.com">email</a>
+      <a href="https://www.linkedin.com/in/bchen395">linkedin</a>
+      <a href="https://github.com/bchen395">github</a>
+    </footer>
+    <script type="module" src="/src/personal.js"></script>
   </body>
 </html>

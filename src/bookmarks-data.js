@@ -1,29 +1,24 @@
-// Everything from the old site's "remind" section, merged into one pool.
+// The star: articles and internet things I've saved, newest at the top.
 // kind: image | link | video | quote
 
-export const pieces = [
+export const bookmarks = [
   {
     kind: 'image',
-    src: '/love/shangchi.jpg',
+    src: '/bookmarks/shangchi.jpg',
     title: 'Instagram caption about family',
     note: 'During the release of "Shangchi", 88rising wrote this caption. It’s cheesy. It’s lovely.',
   },
   {
     kind: 'image',
-    src: '/love/chucko.jpeg',
+    src: '/bookmarks/chucko.jpeg',
     title: 'David Lynch interview',
     note: 'Chucko, Buster, Pete, Bob, and Dan.',
   },
   {
     kind: 'image',
-    src: '/love/ArtofLiving.jpeg',
+    src: '/bookmarks/ArtofLiving.jpeg',
     title: 'Carl Jung',
     note: 'Something to consider.',
-  },
-  {
-    kind: 'image',
-    src: '/love/ellie.jpeg',
-    title: 'ellie <3',
   },
 
   {

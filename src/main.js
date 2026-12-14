@@ -1,9 +1,4 @@
-import '@fontsource/caveat/400.css'
-import '@fontsource/caveat/700.css'
 import './style.css'
-import { mountName } from './name-placeholder.js'
-
-mountName(document.getElementById('name-slot'))
 
 // ---------- hover footage ----------
 
