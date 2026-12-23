@@ -20,27 +20,58 @@
 
       <section class="project" id="no-days-off">
         <h2 class="section-title">NO DAYS OFF</h2>
-        <p class="project-meta caption">Software Developer · March 2026 to now · Python, React, TypeScript, Google Cloud</p>
+        <p class="project-meta caption">Software Developer · March 2026 to now · Python, React, TypeScript, Google Cloud, BigQuery</p>
         <p>
           I’m the only engineer at a beverage brand. I joined to build features for a field-sales app,
           and now I run the whole technical side.
         </p>
         <dl class="rows">
           <div>
-            <dt>Field sales</dt>
-            <dd>Web apps I co-built for people selling in the field, designed to work well on a phone.</dd>
+            <dt>For executives</dt>
+            <dd>
+              An MCP server on Google Cloud Run that lets people query business
+              metrics from Claude in plain English. Live queries were slow enough to
+              hit Claude’s tool-call limit, so I moved the heavy work into nightly
+              precomputed snapshots. Answers went from minutes to about a second.
+            </dd>
           </div>
           <div>
-            <dt>AI tools</dt>
-            <dd>Tools that let people ask questions about the business in plain English and get quick answers.</dd>
+            <dt>For the beverage team</dt>
+            <dd>
+              A Slack bot, built on Devin, that answers plain-English questions from
+              the data warehouse with read-only access.
+            </dd>
+          </div>
+          <div>
+            <dt>For sales reps</dt>
+            <dd>
+              A web app I co-built for sales reps in the field, including its map,
+              route planner and mobile redesign. I later added a smaller phone app
+              that maps stops and plans the day’s route.
+            </dd>
           </div>
           <div>
             <dt>How it ships</dt>
-            <dd>I build with AI agents like Claude Code, and set up the tests and reviews that check their work.</dd>
+            <dd>
+              I build with AI agents, mainly Claude Code and Devin, and designed the
+              pipeline that checks their work: tests, an automated reviewer, and an
+              audit by a separate agent before anything important merges.
+            </dd>
+          </div>
+          <div>
+            <dt>Codebase</dt>
+            <dd>
+              Consolidated the organization’s repositories into a monorepo, with
+              shared tests and deploys, plus a map of services and workflows that
+              refreshes nightly.
+            </dd>
           </div>
           <div>
             <dt>What stays</dt>
-            <dd>I look at what’s worth keeping, fixing or retiring, so the tools stay useful and easy to maintain.</dd>
+            <dd>
+              A weekly ledger that weighs each tool’s use and value against its
+              running cost, to decide what to keep, fix or cut.
+            </dd>
           </div>
         </dl>
       </section>
