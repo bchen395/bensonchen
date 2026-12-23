@@ -20,46 +20,60 @@
 
       <section class="project" id="no-days-off">
         <h2 class="section-title">NO DAYS OFF</h2>
-        <p class="project-meta caption">Software Developer · March 2026 to now · Python, React, TypeScript, Google Cloud</p>
+        <p class="project-meta caption">Software Developer · March 2026 to now · Python, React, TypeScript, Google Cloud, BigQuery</p>
         <p>
-          I’m the only engineer at a 15-person beverage brand.
+          I’m the only engineer at a beverage brand. I joined to build features for a field-sales app,
+          and now I run the whole technical side.
         </p>
-        <h3 class="sub">Ask the business in plain English</h3>
-        <p>
-          An MCP server on Google Cloud Run lets executives at an affiliated eight-location fitness
-          brand query their metrics from Claude. Live queries took about five minutes and blew past
-          Claude’s tool-call limit, so I moved the heavy work into nightly precomputed snapshots. The
-          same questions now come back in about a second.
-        </p>
-
-        <svg class="diagram" viewBox="0 0 640 150" role="img" aria-label="Diagram: an executive asks Claude, Claude calls the MCP server on Cloud Run, which reads nightly snapshots built from the business data.">
-          <rect x="0.5" y="40.5" width="120" height="48" />
-          <text x="16" y="69">Executive</text>
-          <line x1="121" y1="64.5" x2="170" y2="64.5" />
-          <rect x="170.5" y="40.5" width="110" height="48" />
-          <text x="186" y="69">Claude</text>
-          <line x1="281" y1="64.5" x2="330" y2="64.5" />
-          <rect x="330.5" y="40.5" width="140" height="48" />
-          <text x="346" y="62">MCP server</text>
-          <text x="346" y="78" class="muted">Cloud Run</text>
-          <line x1="471" y1="64.5" x2="519" y2="64.5" />
-          <rect x="519.5" y="40.5" width="120" height="48" />
-          <text x="535" y="62">Snapshots</text>
-          <text x="535" y="78" class="muted">built nightly</text>
-          <text x="346" y="120" class="muted">~5 min per query → ~1 sec</text>
-        </svg>
-
-        <h3 class="sub">Agents write, the system checks</h3>
-        <p>
-          Most of the code is written by Claude Code and Devin. I designed how their work gets
-          checked: automated code review, CI gates, permissions that widen by task type, and required
-          human approval for anything touching money, security or deploys.
-        </p>
-        <ul class="facts">
-          <li>230+ pull requests merged in three months</li>
-          <li>A field-sales app serving 89,000+ accounts across 22 distributors</li>
-          <li>Weekly executive report in Slack. The numbers are computed in code, and the model only writes the summary.</li>
-        </ul>
+        <dl class="rows">
+          <div>
+            <dt>For executives</dt>
+            <dd>
+              An MCP server on Google Cloud Run that lets people query business
+              metrics from Claude in plain English. Live queries were slow enough to
+              hit Claude’s tool-call limit, so I moved the heavy work into nightly
+              precomputed snapshots. Answers went from minutes to about a second.
+            </dd>
+          </div>
+          <div>
+            <dt>For the beverage team</dt>
+            <dd>
+              A Slack bot, built on Devin, that answers plain-English questions from
+              the data warehouse with read-only access.
+            </dd>
+          </div>
+          <div>
+            <dt>For sales reps</dt>
+            <dd>
+              A web app I co-built for sales reps in the field, including its map,
+              route planner and mobile redesign. I later added a smaller phone app
+              that maps stops and plans the day’s route.
+            </dd>
+          </div>
+          <div>
+            <dt>How it ships</dt>
+            <dd>
+              I build with AI agents, mainly Claude Code and Devin, and designed the
+              pipeline that checks their work: tests, an automated reviewer, and an
+              audit by a separate agent before anything important merges.
+            </dd>
+          </div>
+          <div>
+            <dt>Codebase</dt>
+            <dd>
+              Consolidated the organization’s repositories into a monorepo, with
+              shared tests and deploys, plus a map of services and workflows that
+              refreshes nightly.
+            </dd>
+          </div>
+          <div>
+            <dt>What stays</dt>
+            <dd>
+              A weekly ledger that weighs each tool’s use and value against its
+              running cost, to decide what to keep, fix or cut.
+            </dd>
+          </div>
+        </dl>
       </section>
 
       <section class="project" id="catch-up-column">

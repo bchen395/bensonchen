@@ -243,31 +243,18 @@ main p + p {
   margin-top: 8px;
 }
 
-.diagram {
-  margin-top: 32px;
-  width: 100%;
-  height: auto;
+/* label on the left, description on the right; stacks on a phone */
+.rows {
+  margin-top: 24px;
+  border-top: 1px solid var(--ink);
 }
 
-.diagram rect {
-  fill: none;
-  stroke: var(--ink);
-}
-
-.diagram line,
-.diagram path {
-  fill: none;
-  stroke: var(--ink);
-}
-
-.diagram text {
-  font: 400 13px var(--sans);
-  fill: var(--ink);
-}
-
-.diagram .muted {
-  fill: var(--muted);
-  font-size: 11px;
+.rows div {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 0 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ink);
 }
 
 .facts {
@@ -383,6 +370,17 @@ main p + p {
 
   .skills dd {
     margin-bottom: 8px;
+  }
+
+  .rows div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .rows dt {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted);
   }
 }
 
