@@ -1,29 +1,19 @@
 import './style.css'
-import { process } from './work-data.js'
+import { screens } from './work-data.js'
 
-const strip = document.getElementById('process')
+const grid = document.getElementById('screens')
 
-for (const step of process) {
-  const frame = document.createElement('figure')
-  frame.className = 'frame'
+for (const screen of screens) {
+  const figure = document.createElement('figure')
 
-  let face
-  if (step.src) {
-    face = document.createElement('img')
-    face.src = step.src
-    face.alt = `Catch Up Column, ${step.stage}`
-    face.loading = 'lazy'
-  } else {
-    face = document.createElement('div')
-    face.className = 'frame-empty caption'
-    face.textContent = 'Screenshot'
-  }
-  face.classList.add('frame-img')
+  const img = document.createElement('img')
+  img.src = screen.src
+  img.alt = `Catch Up Column: ${screen.caption}`
 
-  const label = document.createElement('figcaption')
-  label.className = 'caps'
-  label.textContent = step.stage
+  const caption = document.createElement('figcaption')
+  caption.className = 'caption'
+  caption.textContent = screen.caption
 
-  frame.append(face, label)
-  strip.append(frame)
+  figure.append(img, caption)
+  grid.append(figure)
 }

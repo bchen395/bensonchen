@@ -206,40 +206,25 @@ main p + p {
   margin-bottom: 16px;
 }
 
-/* the process strip: concepts first, iterations after, scrolls sideways */
-.process {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  margin: 32px -32px 0;
-  padding: 0 32px 16px;
-  width: calc(100% + 64px);
-  max-width: none;
+/* finished app screens, shown whole: three across, two on a phone */
+.screens {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 16px;
+  margin-top: 32px;
 }
 
-.frame {
-  flex: 0 0 auto;
-  width: 200px;
-  scroll-snap-align: start;
+.screens:empty {
+  display: none;
 }
 
-.frame-img {
-  width: 200px;
-  aspect-ratio: 9 / 19.5;
-  object-fit: cover;
-  object-position: top;
-  background: var(--wash);
+.screens img {
+  width: 100%;
+  height: auto;
   border: 1px solid var(--ink);
 }
 
-.frame-empty {
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-}
-
-.frame .caps {
+.screens .caption {
   margin-top: 8px;
 }
 
@@ -357,10 +342,8 @@ main p + p {
     width: 104px;
   }
 
-  .process {
-    margin: 32px -16px 0;
-    padding: 0 16px 16px;
-    width: calc(100% + 32px);
+  .screens {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .skills {
@@ -391,10 +374,6 @@ main p + p {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
-}
-
-.process-note {
-  margin-top: 32px;
 }
 
 
