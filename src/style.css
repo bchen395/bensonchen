@@ -85,8 +85,17 @@ video {
   list-style: none;
 }
 
+/* the padding makes a thumb-sized tap area; the matching margin keeps the look the same */
 .nav a {
+  display: block;
+  padding: 14px 8px;
+  margin: -14px -8px;
   text-decoration: none;
+}
+
+.nav li:last-child a {
+  padding-right: 16px;
+  margin-right: -16px;
 }
 
 .nav a:hover,
@@ -430,10 +439,31 @@ main p + p {
   object-fit: cover;
 }
 
+/* jump links, only when the columns stack into one long page */
+.jump {
+  display: none;
+}
+
 @media (max-width: 700px) {
   .cols {
     grid-template-columns: 1fr;
     gap: 64px;
+  }
+
+  .jump {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .jump a {
+    padding: 12px 8px;
+    margin: -12px -8px;
+  }
+
+  /* land with the column's heading in view */
+  .cols .blocks {
+    scroll-margin-top: 46px;
   }
 }
 
