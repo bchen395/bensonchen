@@ -558,25 +558,6 @@ main .cv-entry p + p {
 .twinkle svg {
   display: block;
   fill: currentColor;
-  animation: twinkle 2.4s ease-in-out infinite;
-}
-
-.twinkle:hover svg,
-.twinkle[aria-expanded='true'] svg {
-  animation: none;
-}
-
-@keyframes twinkle {
-  50% {
-    transform: scale(0.6) rotate(45deg);
-    opacity: 0.5;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .twinkle svg {
-    animation: none;
-  }
 }
 
 .people {
