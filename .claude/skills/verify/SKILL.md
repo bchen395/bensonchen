@@ -10,12 +10,12 @@ Content lives in data files: src/bookmarks-data.js, src/love-data.js, src/work-d
 ```bash
 npm run dev          # dev server on http://localhost:5173 (run in background)
 npm run build        # production build to dist/
-npm run check        # after build: opens every page, fails on JS errors, missing files, broken internal links
+npm run check        # after build: every page on laptop + phone; see the list at the top of scripts/check-site.mjs
 ```
 
 ## Drive it
 
-`npm run check` is the automated smoke check (also runs in CI on every PR). For anything visual, drive with Playwright (`require('playwright')`, `chromium.launch()`).
+`npm run check` runs in CI on every PR. When you add a page, a data file or a new interaction, add a check for it in scripts/check-site.mjs. For how anything looks, drive with Playwright (`require('playwright')`, `chromium.launch()`).
 
 Flows worth driving:
 
