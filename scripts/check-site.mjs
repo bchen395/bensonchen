@@ -12,6 +12,7 @@
 //     alt text on images, text on links, unique ids
 //   - the bookmarks, love or work page shows a different number of items than its data file
 //   - an entry in a data file is missing a field or has a malformed link or YouTube id
+//   - the bookmarks columns stop filling a laptop screen or stop scrolling on their own
 //   - the front page's heart and star, the bookmarks jump links, the love page's videos
 //     or the work page's sideways strip stop working
 //
@@ -227,6 +228,30 @@ for (const [shape, dest] of [['.shape-star', '/bookmarks.html'], ['.shape-heart'
     await page.waitForTimeout(800) // smooth scrolling
     const top = await page.$eval(href, (el) => el.getBoundingClientRect().top).catch(() => null)
     expect(top !== null && top >= -5 && top < 300, `/bookmarks.html (phone): the ${href} jump link didn't bring that column to the top`)
+  }
+  await close()
+}
+
+// Bookmarks on a laptop: the page is one screen tall, and each column scrolls without moving the others.
+{
+  const { page, close } = await open('/bookmarks.html (laptop)', '/bookmarks.html', viewports.laptop)
+  const ids = ['quotes', 'writing', 'videos']
+  const state = () => page.evaluate((ids) => ({
+    extra: document.documentElement.scrollHeight - innerHeight,
+    bottoms: ids.map((id) => Math.round(document.getElementById(id).getBoundingClientRect().bottom)),
+    footer: Math.round(document.querySelector('.foot').getBoundingClientRect().top),
+    scrolled: ids.map((id) => document.getElementById(id).scrollTop),
+  }), ids)
+  const start = await state()
+  expect(start.extra <= 1, `/bookmarks.html (laptop): the page is ${start.extra}px taller than the screen`)
+  expect(start.bottoms.every((b) => Math.abs(b - start.footer) <= 2), '/bookmarks.html (laptop): the columns don\'t all reach the footer')
+  for (const [i, id] of ids.entries()) {
+    const before = (await state()).scrolled
+    await page.hover(`#${id}`)
+    await page.mouse.wheel(0, 300)
+    await page.waitForTimeout(500)
+    const after = (await state()).scrolled
+    expect(after.every((y, j) => (j === i ? y > before[j] : y === before[j])), `/bookmarks.html (laptop): the ${id} column doesn't scroll on its own`)
   }
   await close()
 }
