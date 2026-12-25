@@ -12,7 +12,8 @@
 //     alt text on images, text on links, unique ids
 //   - the bookmarks, love or work page shows a different number of items than its data file
 //   - an entry in a data file is missing a field or has a malformed link or YouTube id
-//   - the bookmarks columns stop filling a laptop screen or stop scrolling on their own
+//   - the bookmarks columns stop filling a laptop screen or stop scrolling on their own,
+//     or their scroll stars stop following along or dragging
 //   - the front page's twinkle stops opening its list of people, by mouse or by tap
 //   - the front page's heart and star, the bookmarks jump links, the love page's videos
 //     or the work page's sideways strip stop working
@@ -277,6 +278,17 @@ for (const [shape, dest] of [['.shape-star', '/bookmarks.html'], ['.shape-heart'
     await page.waitForTimeout(500)
     const after = (await state()).scrolled
     expect(after.every((y, j) => (j === i ? y > before[j] : y === before[j])), `/bookmarks.html (laptop): the ${id} column doesn't scroll on its own`)
+    // its three stars follow along, and dragging them back up returns the column to the top
+    const box = () => page.locator(`#${id} + .scroll-stars`).boundingBox()
+    const stars = await box()
+    const columnTop = await page.$eval(`#${id}`, (el) => el.getBoundingClientRect().top)
+    expect(stars && stars.y > columnTop + 5, `/bookmarks.html (laptop): the ${id} scroll stars don't move with the column`)
+    if (!stars) continue
+    await page.mouse.move(stars.x + stars.width / 2, stars.y + stars.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(stars.x + stars.width / 2, 0, { steps: 4 })
+    await page.mouse.up()
+    expect((await state()).scrolled[i] === 0, `/bookmarks.html (laptop): dragging the ${id} scroll stars doesn't scroll the column`)
   }
   await close()
 }
