@@ -12,6 +12,8 @@
 //     alt text on images, text on links, unique ids
 //   - the bookmarks, love or work page shows a different number of items than its data file
 //   - an entry in a data file is missing a field or has a malformed link or YouTube id
+//   - the bookmarks columns stop filling a laptop screen or stop scrolling on their own
+//   - the front page's twinkle stops opening its list of people, by mouse or by tap
 //   - the front page's heart and star, the bookmarks jump links, the love page's videos
 //     or the work page's sideways strip stop working
 //
@@ -212,6 +214,30 @@ for (const [shape, dest] of [['.shape-star', '/bookmarks.html'], ['.shape-heart'
   await close()
 }
 
+// Front page: the twinkle opens the list of people on hover (laptop) and on tap (phone).
+{
+  const { page, close } = await open('/index.html twinkle (laptop)', '/index.html', viewports.laptop)
+  const people = page.locator('#people')
+  expect(!(await people.isVisible()), '/index.html (laptop): the people list is open before anyone hovers the twinkle')
+  await page.hover('.twinkle')
+  expect(await people.isVisible(), "/index.html (laptop): hovering the twinkle doesn't show the people list")
+  await people.hover()
+  await page.waitForTimeout(400)
+  expect(await people.isVisible(), '/index.html (laptop): the people list closes when the mouse moves onto it')
+  await page.mouse.move(5, 5)
+  await page.waitForTimeout(400)
+  expect(!(await people.isVisible()), '/index.html (laptop): the people list stays open after the mouse leaves')
+  await close()
+}
+{
+  const { page, close } = await open('/index.html twinkle (phone)', '/index.html', viewports.phone)
+  await page.tap('.twinkle')
+  expect(await page.locator('#people').isVisible(), "/index.html (phone): tapping the twinkle doesn't show the people list")
+  await page.tap('.twinkle')
+  expect(!(await page.locator('#people').isVisible()), "/index.html (phone): tapping the twinkle again doesn't close the people list")
+  await close()
+}
+
 // Bookmarks: every entry shows up, and the phone jump links reach each column.
 {
   const { page, close } = await open('/bookmarks.html (phone)', '/bookmarks.html', viewports.phone)
@@ -227,6 +253,30 @@ for (const [shape, dest] of [['.shape-star', '/bookmarks.html'], ['.shape-heart'
     await page.waitForTimeout(800) // smooth scrolling
     const top = await page.$eval(href, (el) => el.getBoundingClientRect().top).catch(() => null)
     expect(top !== null && top >= -5 && top < 300, `/bookmarks.html (phone): the ${href} jump link didn't bring that column to the top`)
+  }
+  await close()
+}
+
+// Bookmarks on a laptop: the page is one screen tall, and each column scrolls without moving the others.
+{
+  const { page, close } = await open('/bookmarks.html (laptop)', '/bookmarks.html', viewports.laptop)
+  const ids = ['quotes', 'writing', 'videos']
+  const state = () => page.evaluate((ids) => ({
+    extra: document.documentElement.scrollHeight - innerHeight,
+    bottoms: ids.map((id) => Math.round(document.getElementById(id).getBoundingClientRect().bottom)),
+    footer: Math.round(document.querySelector('.foot').getBoundingClientRect().top),
+    scrolled: ids.map((id) => document.getElementById(id).scrollTop),
+  }), ids)
+  const start = await state()
+  expect(start.extra <= 1, `/bookmarks.html (laptop): the page is ${start.extra}px taller than the screen`)
+  expect(start.bottoms.every((b) => Math.abs(b - start.footer) <= 2), '/bookmarks.html (laptop): the columns don\'t all reach the footer')
+  for (const [i, id] of ids.entries()) {
+    const before = (await state()).scrolled
+    await page.hover(`#${id}`)
+    await page.mouse.wheel(0, 300)
+    await page.waitForTimeout(500)
+    const after = (await state()).scrolled
+    expect(after.every((y, j) => (j === i ? y > before[j] : y === before[j])), `/bookmarks.html (laptop): the ${id} column doesn't scroll on its own`)
   }
   await close()
 }
