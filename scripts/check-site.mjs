@@ -13,6 +13,7 @@
 //   - the bookmarks, love or work page shows a different number of items than its data file
 //   - an entry in a data file is missing a field or has a malformed link or YouTube id
 //   - the bookmarks columns stop filling a laptop screen or stop scrolling on their own
+//   - the front page's twinkle stops opening its list of people, by mouse or by tap
 //   - the front page's heart and star, the bookmarks jump links, the love page's videos
 //     or the work page's sideways strip stop working
 //
@@ -210,6 +211,30 @@ for (const [shape, dest] of [['.shape-star', '/bookmarks.html'], ['.shape-heart'
   await page.waitForLoadState('networkidle')
   const landed = new URL(page.url()).pathname
   expect(landed === dest, `/index.html: tapping ${shape} went to ${landed}, expected ${dest}`)
+  await close()
+}
+
+// Front page: the twinkle opens the list of people on hover (laptop) and on tap (phone).
+{
+  const { page, close } = await open('/index.html twinkle (laptop)', '/index.html', viewports.laptop)
+  const people = page.locator('#people')
+  expect(!(await people.isVisible()), '/index.html (laptop): the people list is open before anyone hovers the twinkle')
+  await page.hover('.twinkle')
+  expect(await people.isVisible(), "/index.html (laptop): hovering the twinkle doesn't show the people list")
+  await people.hover()
+  await page.waitForTimeout(400)
+  expect(await people.isVisible(), '/index.html (laptop): the people list closes when the mouse moves onto it')
+  await page.mouse.move(5, 5)
+  await page.waitForTimeout(400)
+  expect(!(await people.isVisible()), '/index.html (laptop): the people list stays open after the mouse leaves')
+  await close()
+}
+{
+  const { page, close } = await open('/index.html twinkle (phone)', '/index.html', viewports.phone)
+  await page.tap('.twinkle')
+  expect(await page.locator('#people').isVisible(), "/index.html (phone): tapping the twinkle doesn't show the people list")
+  await page.tap('.twinkle')
+  expect(!(await page.locator('#people').isVisible()), "/index.html (phone): tapping the twinkle again doesn't close the people list")
   await close()
 }
 
