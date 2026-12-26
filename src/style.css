@@ -604,6 +604,10 @@ main .bio-links {
 
 /* ---------- star: bookmarks on a wide screen ---------- */
 
+.scroll-stars {
+  display: none;
+}
+
 /* the page is exactly one screen: each column runs top to bottom and scrolls on its own.
    phones (and very short windows) keep the normal scrolling page */
 @media (min-width: 701px) and (min-height: 500px) {
@@ -668,20 +672,47 @@ main .bio-links {
     padding: 12px 16px;
   }
 
-  /* always-visible thin scrollbars, so it's clear each column scrolls */
+  /* three small stars stand in for the scrollbar; src/bookmarks.js moves them */
+  .bookmarks .blocks {
+    grid-area: 2 / 1;
+    padding-right: 28px;
+    scrollbar-width: none;
+  }
+
   .bookmarks .blocks::-webkit-scrollbar {
-    width: 7px;
+    display: none;
   }
 
-  .bookmarks .blocks::-webkit-scrollbar-thumb {
-    background: var(--ink);
-    border-left: 3px solid var(--paper);
+  .bookmarks .scroll-stars {
+    display: grid;
+    grid-area: 2 / 1;
+    place-self: start end;
+    gap: 3px;
+    padding: 8px;
+    cursor: grab;
+    touch-action: none;
   }
 
-  @supports not selector(::-webkit-scrollbar) {
-    .bookmarks .blocks {
-      scrollbar-width: thin;
-      scrollbar-color: var(--ink) transparent;
-    }
+  .bookmarks .scroll-stars[hidden] {
+    display: none;
+  }
+
+  .bookmarks .scroll-stars:active {
+    cursor: grabbing;
+  }
+
+  .scroll-stars svg {
+    display: block;
+    width: 12px;
+    height: 12px;
+    overflow: visible;
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 8;
+    stroke-linejoin: round;
+  }
+
+  .scroll-stars svg:nth-child(2) {
+    fill: var(--ink);
   }
 }
